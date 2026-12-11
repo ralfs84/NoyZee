@@ -11,8 +11,7 @@
 ;
 const char* ssid = "Bruh";
 const char* password = "passwordpass";
-int x = 0;
-int prev;
+float octave = 1; 
 WebServer server(80);
 
 #define I2S_PORT I2S_NUM_0
@@ -79,6 +78,34 @@ void setup(void) {
 
 
   server.on("/", handleRoot);
+   server.on("/octaveDown", HTTP_GET, []() {
+    // Your octave down code
+    Serial.println("Octave Down");
+    if(octave <= 1 )
+    {
+      #define AMPLITUDE 30000
+      octave = octave / 2;
+    }
+    else
+    {
+      octave--;
+    }
+    server.send(200, "text/plain", "Octave Down");
+});
+
+server.on("/octaveUp", HTTP_GET, []() {
+    // Your octave up code
+    Serial.println("Octave Up");
+      if(octave < 1 )
+    {
+      octave = octave * 2;
+    }
+    else
+    {  
+    octave++;
+    }
+    server.send(200, "text/plain", "Octave Up");
+});
   server.on("/inline", []() {
     server.send(200, "text/plain", "this works as well");
   });
@@ -136,7 +163,7 @@ void loop(void) {
       int16_t silence = 0;
       int16_t sound = 0;
 
-       TONE_FREQ = 261.63;
+       TONE_FREQ = 261.63 * octave;
       const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
       sound = (int16_t)(AMPLITUDE * sin(phase));
 
@@ -197,13 +224,12 @@ void loop(void) {
       const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
       sound = (int16_t)(AMPLITUDE * sin(phase));
 
-
-      
     samples[2 * i + 1] = (RIGHT) ? sound : silence;
       phase += phaseIncrement;
     if (phase >= 2.0 * PI) phase -= 2.0 * PI;
       
       }
+
     }
     else if(touchRead(15) < 400)
     {
@@ -272,67 +298,6 @@ void loop(void) {
     }
     }
 
-
-
- /* for (int i = 0; i < BUFFER_LEN; i++) {
-    //int16_t sound = (int16_t)(AMPLITUDE * sin(phase));
-    int16_t silence = 0;
-      int16_t sound = 0;
-    //samples[2 * i] = (LEFT) ? sound : silence;       // Left channel
-
-    if(touchRead(27) < 400)
-    {
-      TONE_FREQ = 261.63;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-    }
-    else if(touchRead(14) < 400)
-    {
-      TONE_FREQ = 293.66 ;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-    }
-    else if(touchRead(12) < 400)
-    {
-      TONE_FREQ = 329.63;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-    }
-    else if(touchRead(13) < 400)
-    {
-      TONE_FREQ = 349.23;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-    }
-    else if(touchRead(15) < 400)
-    {
-      TONE_FREQ = 392.00;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-    }
-    else if(touchRead(2) < 400)
-    {
-      TONE_FREQ = 440.00;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-    }
-    
- else if(touchRead(4) < 400)
-    {
-      TONE_FREQ = 493.88;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-    }
-    else
-    {
-      sound = 0;
-    }
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;  // Right channel
-
-    phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-  }
-*/
   size_t bytes_written;
   i2s_write(I2S_PORT, samples, sizeof(samples), &bytes_written, portMAX_DELAY);
   

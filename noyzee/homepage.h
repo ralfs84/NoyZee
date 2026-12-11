@@ -1,36 +1,64 @@
-// To create literal strings stored in flash memory enclose your HTML code between 
-// F(R"=====( HTML code here )=====");
-// If you have 1 reading then you probably have 2 literal strings
-// If you have 2 readings then you probably have 3 literal strings etc.
-
-String homePagePart = F(R"=====(<!DOCTYPE html>
+String homePagePart      = F(R"=====(
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NoyZee</title>
-   
 </head>
-<body>
-    <button id="test" onclick="test()">test</button> 
 
-<br>
-    
+<body style="
+    margin:0;
+    padding:0;
+    background:#202020;
+    font-family:Arial,sans-serif;
+    color:white;
+">
+
+    <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:20px;
+        height:100vh;
+    ">
+
+        <button onclick="octaveDown()" style="
+            padding:20px 30px;
+            font-size:18px;
+            background:#3498db;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+        ">
+            Octave Down
+        </button>
+
+        <button onclick="octaveUp()" style="
+            padding:20px 30px;
+            font-size:18px;
+            background:#e67e22;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+        ">
+            Octave Up
+        </button>
+
+    </div>
+
+    <script>
+        function octaveDown() {
+            fetch('/octaveDown');
+        }
+
+        function octaveUp() {
+            fetch('/octaveUp');
+        }
+    </script>
+
 </body>
-<script >
-    function test()
-{
-   return 10; 
-}
-</script>
-</html> )=====")
-/*String homePagePart2 = F(R"=====(
-        </td>
-         <td>Degree Cel</td>
-        </tr>
-      </table>
-     </div>
-	</body>
 </html>
 )=====");
-*/
