@@ -25,7 +25,7 @@ WebServer server(80);
 // Audio parameters
 #define SAMPLE_RATE 44100
 float TONE_FREQ =  261.6 ;
-#define AMPLITUDE 20000  // Max 32767
+#define AMPLITUDE 25000  // Max 32767
 
 #define RIGHT true
 
@@ -124,7 +124,157 @@ void loop(void) {
   static float phase = 0.0;
   const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
 
-  for (int i = 0; i < BUFFER_LEN; i++) {
+    //int16_t sound = (int16_t)(AMPLITUDE * sin(phase));
+    int16_t silence = 0;
+      int16_t sound = 0;
+    //samples[2 * i] = (LEFT) ? sound : silence;       // Left channel
+
+    if(touchRead(27) < 400)
+    {
+     
+      for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+
+       TONE_FREQ = 261.63;
+      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+    }
+    else if(touchRead(14) < 400)
+    {
+      
+      for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+
+      TONE_FREQ = 293.66 ;
+      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+    }
+    else if(touchRead(12) < 400)
+    {
+     
+      for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+
+       TONE_FREQ = 329.63;
+      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+    }
+    else if(touchRead(13) < 400)
+    {
+      
+      for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+
+      TONE_FREQ = 349.23;
+      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+    }
+    else if(touchRead(15) < 400)
+    {
+      
+      for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+
+      TONE_FREQ = 392.00;
+      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+    }
+    else if(touchRead(2) < 400)
+    {
+      
+      for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+
+      TONE_FREQ = 440.00;
+      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+    }
+    
+ else if(touchRead(4) < 400)
+    {
+      for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+
+      TONE_FREQ = 493.88;
+      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+
+    }
+    else
+    {
+      for (int i = 0; i < BUFFER_LEN; i++)
+      {
+      sound = 0;
+     samples[2 * i + 1] = (RIGHT) ? sound : silence;  // Right channel
+    }
+    }
+
+
+
+ /* for (int i = 0; i < BUFFER_LEN; i++) {
     //int16_t sound = (int16_t)(AMPLITUDE * sin(phase));
     int16_t silence = 0;
       int16_t sound = 0;
@@ -166,7 +316,8 @@ void loop(void) {
       const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
       sound = (int16_t)(AMPLITUDE * sin(phase));
     }
-    else if(touchRead(4) < 400)
+    
+ else if(touchRead(4) < 400)
     {
       TONE_FREQ = 493.88;
       const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
@@ -181,7 +332,7 @@ void loop(void) {
     phase += phaseIncrement;
     if (phase >= 2.0 * PI) phase -= 2.0 * PI;
   }
-
+*/
   size_t bytes_written;
   i2s_write(I2S_PORT, samples, sizeof(samples), &bytes_written, portMAX_DELAY);
   
