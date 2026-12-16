@@ -79,11 +79,10 @@ void setup(void) {
 
   server.on("/", handleRoot);
    server.on("/octaveDown", HTTP_GET, []() {
-    // Your octave down code
     Serial.println("Octave Down");
     if(octave <= 1 )
     {
-      #define AMPLITUDE 30000
+      //#define AMPLITUDE 30000
       octave = octave / 2;
     }
     else
@@ -94,7 +93,6 @@ void setup(void) {
 });
 
 server.on("/octaveUp", HTTP_GET, []() {
-    // Your octave up code
     Serial.println("Octave Up");
       if(octave < 1 )
     {
@@ -106,6 +104,13 @@ server.on("/octaveUp", HTTP_GET, []() {
     }
     server.send(200, "text/plain", "Octave Up");
 });
+
+server.on("/reset", HTTP_GET, []() {
+    Serial.println("reset octave");
+    octave = 1;
+    server.send(200, "text/plain", "Reset");
+});
+
   server.on("/inline", []() {
     server.send(200, "text/plain", "this works as well");
   });
@@ -142,6 +147,25 @@ server.on("/octaveUp", HTTP_GET, []() {
   i2s_set_pin(I2S_PORT, &pin_config);
 }
 
+void sineWaveGenerator(float noteFreqency)
+{
+  for (int i = 0; i < BUFFER_LEN; i++) {
+      int16_t silence = 0;
+      int16_t sound = 0;
+      static float phase = 0.0; // keeps track of the current position within the sine wave cycle
+       const float phaseIncrement = 2.0 * PI * noteFreqency / SAMPLE_RATE;
+       
+      
+      sound = (int16_t)(AMPLITUDE * sin(phase));
+
+
+      
+    samples[2 * i + 1] = (RIGHT) ? sound : silence;
+      phase += phaseIncrement;
+    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
+      
+      }
+}
 void loop(void) {
   server.handleClient();
   delay(2);//allow the cpu to switch to other tasks
@@ -156,138 +180,43 @@ void loop(void) {
       int16_t sound = 0;
     //samples[2 * i] = (LEFT) ? sound : silence;       // Left channel
 
+#define A
     if(touchRead(27) < 400)
     {
-     
-      for (int i = 0; i < BUFFER_LEN; i++) {
-      int16_t silence = 0;
-      int16_t sound = 0;
-
-       TONE_FREQ = 261.63 * octave;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-
-
-      
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;
-      phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-      
-      }
+      TONE_FREQ = 261.63 * octave; // C note
+      sineWaveGenerator(TONE_FREQ);
     }
     else if(touchRead(14) < 400)
     {
-      
-      for (int i = 0; i < BUFFER_LEN; i++) {
-      int16_t silence = 0;
-      int16_t sound = 0;
-
-      TONE_FREQ = 293.66 ;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-
-
-      
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;
-      phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-      
-      }
+      TONE_FREQ = 293.66 * octave; // D note
+      sineWaveGenerator(TONE_FREQ);
     }
     else if(touchRead(12) < 400)
     {
-     
-      for (int i = 0; i < BUFFER_LEN; i++) {
-      int16_t silence = 0;
-      int16_t sound = 0;
-
-       TONE_FREQ = 329.63;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-
-
-      
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;
-      phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-      
-      }
+       TONE_FREQ = 329.63 * octave; // E note
+       sineWaveGenerator(TONE_FREQ);
     }
     else if(touchRead(13) < 400)
     {
-      
-      for (int i = 0; i < BUFFER_LEN; i++) {
-      int16_t silence = 0;
-      int16_t sound = 0;
-
-      TONE_FREQ = 349.23;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;
-      phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-      
-      }
-
+      TONE_FREQ = 349.23 * octave; // F note
+      sineWaveGenerator(TONE_FREQ);
     }
     else if(touchRead(15) < 400)
     {
-      
-      for (int i = 0; i < BUFFER_LEN; i++) {
-      int16_t silence = 0;
-      int16_t sound = 0;
-
-      TONE_FREQ = 392.00;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-
-
-      
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;
-      phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-      
-      }
+      TONE_FREQ = 392.00 * octave; // G note
+      sineWaveGenerator(TONE_FREQ);
     }
     else if(touchRead(2) < 400)
     {
-      
-      for (int i = 0; i < BUFFER_LEN; i++) {
-      int16_t silence = 0;
-      int16_t sound = 0;
+      TONE_FREQ = 440.00 * octave; // A note
+      sineWaveGenerator(TONE_FREQ);
 
-      TONE_FREQ = 440.00;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-
-
-      
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;
-      phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-      
-      }
     }
     
  else if(touchRead(4) < 400)
     {
-      for (int i = 0; i < BUFFER_LEN; i++) {
-      int16_t silence = 0;
-      int16_t sound = 0;
-
-      TONE_FREQ = 493.88;
-      const float phaseIncrement = 2.0 * PI * TONE_FREQ / SAMPLE_RATE;
-      sound = (int16_t)(AMPLITUDE * sin(phase));
-
-
-      
-    samples[2 * i + 1] = (RIGHT) ? sound : silence;
-      phase += phaseIncrement;
-    if (phase >= 2.0 * PI) phase -= 2.0 * PI;
-      
-      }
-
+      TONE_FREQ = 493.88 * octave; // B note
+      sineWaveGenerator(TONE_FREQ);
     }
     else
     {

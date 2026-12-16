@@ -35,10 +35,22 @@ String homePagePart      = F(R"=====(
             Octave Down
         </button>
 
-        <button onclick="octaveUp()" style="
+        <button onclick="reset()" style="
             padding:20px 30px;
             font-size:18px;
             background:#e67e22;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+        ">
+            Reset
+        </button>
+
+                <button onclick="octaveUp()" style="
+            padding:20px 30px;
+            font-size:18px;
+            background:#4C212A;
             color:white;
             border:none;
             border-radius:10px;
@@ -56,6 +68,10 @@ String homePagePart      = F(R"=====(
 
         function octaveUp() {
             fetch('/octaveUp');
+        }
+
+                function reset() {
+            fetch('/reset');
         }
     </script>
 
